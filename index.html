@@ -216,6 +216,9 @@ article.st table{font-size:15.5px}article.st td,article.st th{overflow-wrap:anyw
 .lvr{display:block;height:54px}.lvr>button{display:flex;gap:8px;align-items:baseline;height:26px;width:100%}.lvr>button b{font-size:16.5px}.lvt{height:26px;touch-action:pan-y}.lvb{top:2px;height:20px}.lvt em{top:22px;height:calc(var(--k)*54px - 20px)}.lvt q{top:2px;font-size:13px}.lvr>button b,.lvr>button small{background:#fbf9f1d9;position:relative;z-index:1}}
 #tabs{z-index:65}@media(min-width:821px){#lb.on{padding-bottom:78px}#lbs img{max-height:calc(100vh - 230px)}#lbs .ims.one img{max-height:calc(100vh - 230px)!important}}
 @media(max-width:820px){#lb.on{padding-bottom:84px}#panel{padding-bottom:112px!important}}
+@media(max-height:500px){#logo,#top{top:8px}#tabs{bottom:6px}#tabs,#logo,#top .pill{height:44px}#tabs button{min-height:36px!important;height:36px}#mid{top:8px!important}#ctl{bottom:58px}#legend{display:none}
+body:has(#tree.on) #mid{left:auto;right:16px;top:60px!important;transform:none;flex-direction:column;height:auto;border-radius:22px}body:has(#tree.on) #mid button{height:38px;width:100%}
+main>section:before,#sum:before,#kids:before{height:56px!important}#tree:before,#tree:after{display:none}#lb header{height:52px!important}#lb.on{padding-bottom:58px}}
 @media print{body{overflow:visible}#logo,#top,#mid,#tabs,#ctl,#panel,main>section:not(#sum),#dl{display:none!important}main>section,.scroll{position:static!important;overflow:visible}}
 </style></head><body>
 <button class="pill" id="logo">משפחת הומינר</button>
@@ -1083,7 +1086,7 @@ P.forEach(p=>{let n=0,q=p;while(q&&!q.ln){n++;q=by[q.kid]}p.off=n});let sideN=99
 // הזזה וזום
 const MOB=()=>innerWidth<=820;
 function PZ(el,g,html){let x=0,y=0,k=1,ps=new Map,moved=0,base=1;const s={apply(){if(s.box){const W=el.clientWidth,H=el.clientHeight,w=s.box.w*k,h=s.box.h*k;x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,x));y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,y))}html?g.style.transform=`translate(${x}px,${y}px) scale(${k})`:g.setAttribute('transform',`translate(${x} ${y}) scale(${k})`);if(cur==s)$('#zo').textContent=Math.round(k/base*100)+'%';s.on&&s.on(k)},
-fit(b,pad=1){const w=el.clientWidth,h=el.clientHeight;if(!w)return;const m=MOB()&&!s.box,top=s.box?0:m?136:70,bot=s.box?0:m?172:80;k=Math.min(w/b.w,(h-top-bot)/b.h)*pad;base=k;x=w/2-(b.x+b.w/2)*k;y=top+(h-top-bot)/2-(b.y+b.h/2)*k;s.apply()},
+fit(b,pad=1){const w=el.clientWidth,h=el.clientHeight;if(!w)return;const m=MOB()&&!s.box,low=innerHeight<=500,top=s.box?0:low?(el.id=='fan'?8:58):m?136:70,bot=s.box?0:low?60:m?172:80;k=Math.min(w/b.w,(h-top-bot)/b.h)*pad;base=k;x=w/2-(b.x+b.w/2)*k;y=top+(h-top-bot)/2-(b.y+b.h/2)*k;s.apply()},
 to(cx,cy,nk){k=nk||k;x=el.clientWidth*(innerWidth>820?.6:.5)-cx*k;y=el.clientHeight*.45-cy*k;s.apply()},
 zoom(f,mx=el.clientWidth/2,my=el.clientHeight/2){const n=Math.min(base*30,Math.max(base*(s.min||.5),k*f));x=mx-(mx-x)*n/k;y=my-(my-y)*n/k;k=n;s.apply()},wasDrag:()=>moved>6,get k(){return k},get base(){return base}};
 el.addEventListener('wheel',e=>{if(el.id=='gpan'&&MOB())return;e.preventDefault();const r=el.getBoundingClientRect();s.zoom(Math.exp(-e.deltaY*.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
@@ -1209,7 +1212,7 @@ $('#sb').onclick=()=>{$('#si').value='';find();sd.showModal()};$('#si').oninput=
 $('#idg').innerHTML=`<h2 style="font-size:28px;margin-bottom:12px">איך לקרוא את האתר</h2>${Object.entries(GR).map(([k,v])=>`<div class="gr ${k}"><b>${v[0]}</b><span>${v[1]}</span></div>`).join('')}<p>במחשב גוררים כדי לזוז ומגלגלים כדי להתקרב. בטלפון גוררים באצבע אחת וצובטים בשתיים. לחיצה על אדם פותחת את הסיפור, המשפחה, המקורות וההערות שלו.</p><p>בציר הזמן, קווי חיים מראים מי חי באותו זמן.</p><p>האתר מציג אנשים חיים בשם בלבד.</p><button class="btn dk" style="width:100%" onclick="this.closest('dialog').close()">סגירה</button><button class="btn fxb" data-fix>תיקון או תוספת</button>`;$('#ib').onclick=()=>$('#idg').showModal();
 [sd,$('#idg')].forEach(d=>d.addEventListener('click',e=>{if(e.target==d)d.close()}));
 addEventListener('keydown',e=>{if($('#zm').classList.contains('on')){if(e.key=='Escape')closeZ();return}if($('#lb').classList.contains('on')){if(e.key=='Escape')closeL();if(e.key=='ArrowLeft')openL(A[(li+1)%A.length].id);if(e.key=='ArrowRight')openL(A[(li-1+A.length)%A.length].id);return}if(e.key=='Escape')closeP();if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();$('#sb').click()}});
-let rt,rw=innerWidth;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(MOB()&&rw==innerWidth)return;rw=innerWidth;map();TB.forEach(t=>go[t[0]]=0);if(tab)go(tab)},150)});
+let rt,rw=innerWidth;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(MOB()&&rw==innerWidth)return;whole=MOB()&&OPN()?1:0;rw=innerWidth;map();TB.forEach(t=>go[t[0]]=0);if(tab)go(tab)},150)});
 addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(h=='lives'){lvOn=1;h='time';if(tab=='time')go('time')}if(h!=tab&&TB.some(t=>t[0]==h))go(h)});
 
 // צאצאים: מזהה, הורה, דור, שם, לבית, בן או בת זוג, לבית
