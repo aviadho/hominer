@@ -45,6 +45,7 @@ button,a{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipul
 #stage{flex:1 1 0;min-height:200px;position:relative;overflow:hidden;background:#bfe0ee}
 #stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
 #stage.drag{touch-action:none}
+.hmb{padding:0!important;width:48px;justify-content:center;flex:none;color:inherit;text-decoration:none}
 #hd{position:absolute;top:0;inset-inline:0;padding:14px 16px;display:flex;align-items:center;gap:9px;pointer-events:none;z-index:3}#hd>*{pointer-events:auto}
 .pl{min-height:48px;padding:0 18px;border-radius:99px;background:#fffefbf5;font-weight:600;font-size:18px;display:inline-flex;align-items:center}.pl:hover{background:#fff}
 #hd h1{margin:0;margin-inline-end:auto;font:500 23px/1.1 var(--se);background:#fffefbf5;border-radius:99px;padding:12px 20px}
@@ -78,7 +79,7 @@ input[type=range]{width:100%;height:48px;accent-color:var(--g);direction:ltr}
 </head>
 <body>
 <div id="map"></div>
-<div id="stage" hidden><svg id="sc" aria-label="ציור של התחנה"><defs id="df"></defs><g id="w"></g></svg><div id="ph" hidden></div><div id="fl"></div><div id="hd"><button class="pl" id="mp">למפה</button><h1 id="ti"></h1><button class="pl snd"></button></div><div id="cnt" hidden></div></div>
+<div id="stage" hidden><svg id="sc" aria-label="ציור של התחנה"><defs id="df"></defs><g id="w"></g></svg><div id="ph" hidden></div><div id="fl"></div><div id="hd"><button class="pl" id="mp">למפה</button><h1 id="ti"></h1><a class="pl hmb" href="index.html#tree" aria-label="לאתר המשפחה" title="לאתר המשפחה"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="pl snd"></button></div><div id="cnt" hidden></div></div>
 <main id="pn" hidden><div class="in"><p id="tx" aria-live="polite"></p><div id="ui"></div><div class="row"><button class="go" id="go"></button><button class="sec" id="rep">שוב להקשיב</button></div></div></main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -326,7 +327,7 @@ let DN={};try{DN=JSON.parse(localStorage.masa||'{}')}catch{}
 const STAR='<svg class="ok" viewBox="0 0 40 40" aria-label="סיימתם"><path d="M20 2l5.500 11.500L38 15l-9 9 2 13-11-6-11 6 2-13-9-9 12.500-1.500Z" fill="#f0b93a" stroke="#fff" stroke-width="2.500"/></svg>';
 const snd=()=>$$('.snd').forEach(b=>{b.textContent=on?'קול: פועל':'קול: כבוי';b.setAttribute('aria-pressed',on);b.onclick=()=>{on=!on;snd();on?speak(last,1):speak([])}});
 function map(){scr++;run++;AU.pause();talk=false;drag();cnt();$('#stage').hidden=$('#pn').hidden=true;const m=$('#map');m.hidden=false;const n=ST.findIndex(s=>!DN[s.id]),any=ST.some(s=>DN[s.id]);
-m.innerHTML=`<header><a class="sec" style="display:inline-flex;align-items:center" href="index.html#kids">${nk('חזרה')}</a><h1>${nk('המסע של המשפחה')}</h1><button class="sec snd"></button><p>${nk(HI)}</p><button class="go" id="st0">${nk(!any?'מתחילים':n<0?'מתחילים מההתחלה':'ממשיכים')}</button></header><div class="pth">${ST.map((s,i)=>`<button class="st" data-s="${i}">${DN[s.id]?STAR:''}<svg class="th" viewBox="180 235 690 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s.art()}</svg><small>${s.y}</small><b>${nk(s.t)}</b></button>`).join('')}</div>`;
+m.innerHTML=`<header><a class="sec" style="display:inline-flex;align-items:center" href="index.html#kids">${nk('חזרה')}</a><h1>${nk('המסע של המשפחה')}</h1><a class="sec hmb" style="display:inline-flex;align-items:center" href="index.html#tree" aria-label="לאתר המשפחה" title="לאתר המשפחה"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="sec snd"></button><p>${nk(HI)}</p><button class="go" id="st0">${nk(!any?'מתחילים':n<0?'מתחילים מההתחלה':'ממשיכים')}</button></header><div class="pth">${ST.map((s,i)=>`<button class="st" data-s="${i}">${DN[s.id]?STAR:''}<svg class="th" viewBox="180 235 690 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s.art()}</svg><small>${s.y}</small><b>${nk(s.t)}</b></button>`).join('')}</div>`;
 snd();last=[HI];$('#st0').onclick=()=>open_(Math.max(0,n));m.onclick=e=>{const b=e.target.closest('[data-s]');if(b)open_(+b.dataset.s)};m.scrollTop=0}
 function open_(i){scr++;run++;AU.pause();talk=false;drag();cnt();$('#ph').hidden=true;$('#map').hidden=true;$('#map').innerHTML='';$('#stage').hidden=$('#pn').hidden=false;const s=ST[i];$('#ti').textContent=nk(s.t);ui('');btn('');put(s.art());size();snd();s.go(i)}
 async function done(i){const s=ST[i];await quiet(900);drag();DN[s.id]=1;try{localStorage.masa=JSON.stringify(DN)}catch{}party();cnt();
